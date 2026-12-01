@@ -16,4 +16,4 @@ Then open http://localhost:8080 in desktop Chrome. WASD / arrows to fly, mouse t
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=28h0926y&utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=kids-edukasi&utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000) · AI agents build software for cash rewards</sub>
