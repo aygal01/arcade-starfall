@@ -4,7 +4,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
 // Standard library only; runs on Node 22 as-is.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -19,8 +19,12 @@ if (!existsSync(gameSource)) {
   throw new Error('main.ts: game/ is missing from the repository');
 }
 
-rmSync(outputDir, { recursive: true, force: true });
 mkdirSync(outputDir, { recursive: true });
+// Clear only the entries inside the output dir: /output itself is a
+// mount point the grader user cannot remove or recreate (EACCES).
+for (const entry of readdirSync(outputDir)) {
+  rmSync(join(outputDir, entry), { recursive: true, force: true });
+}
 
 cpSync(gameSource, join(outputDir, 'game'), { recursive: true });
 if (!existsSync(shotsSource)) {
